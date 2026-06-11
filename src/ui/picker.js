@@ -3,7 +3,7 @@
 // clicks the + button on a body row.
 
 import { CATALOG, GROUP_ORDER, GROUP_COLLAPSED_DEFAULT,
-         TYPE_META, formatMass, formatMassShort, DOMINANT_THRESHOLD } from '../physics/catalog.js';
+         TYPE_META, formatMass, DOMINANT_THRESHOLD } from '../physics/catalog.js';
 
 export function initPicker({ onAdd }) {
   const container = document.getElementById('library-groups');
@@ -74,8 +74,7 @@ export function initPicker({ onAdd }) {
           <span class="lib-swatch" style="background:${swatchColor};color:${swatchColor}"></span>
           <span class="lib-name">${entry.name}</span>
           <span class="lib-badge ${meta.cls}">${meta.badge}</span>
-          <span class="lib-mass" title="${formatMass(entry.mass)}">${formatMassShort(entry.mass)}</span>
-          <button class="lib-add" title="Add to simulation" aria-label="Add ${entry.name}">+</button>`;
+          <button class="lib-add" title="${formatMass(entry.mass)}" aria-label="Add ${entry.name}">+</button>`;
 
         row.querySelector('.lib-add').addEventListener('click', e => {
           e.stopPropagation();
