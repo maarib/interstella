@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fabric — Cosmic Gravity Simulator</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+  <!-- HUD: top-right telemetry -->
+  <div id="hud">
+    <span id="fps">— fps</span>
+    <span class="hud-sep">·</span>
+    <span id="body-count">0 bodies</span>
+  </div>
+
+  <!-- Main control panel -->
+  <div id="panel">
+    <div id="panel-header">
+      <span class="panel-title">Fabric</span>
+      <button id="panel-collapse" class="icon-btn" title="Collapse panel">‹</button>
+    </div>
+
+    <!-- Playback + time -->
+    <section class="panel-section">
+      <div class="row-split">
+        <button id="play-pause" class="btn-primary">Pause</button>
+        <button id="reset-btn" class="btn-ghost" title="Reset preset (R)">Reset</button>
+      </div>
+      <div class="control-row">
+        <label for="time-scale">Time</label>
+        <input type="range" id="time-scale" min="-1" max="3" step="0.01" value="0" />
+        <span id="time-scale-val" class="mono">1×</span>
+      </div>
+    </section>
+
+    <!-- Toggles -->
+    <section class="panel-section">
+      <div class="toggle-row">
+        <button id="fabric-toggle" class="toggle" data-active="false" title="Toggle fabric (F)">
+          <span class="toggle-dot"></span>Fabric
+        </button>
+        <button id="trails-toggle" class="toggle" data-active="true" title="Toggle trails">
+          <span class="toggle-dot"></span>Trails
+        </button>
+        <button id="merge-toggle" class="toggle" data-active="false" title="Merge on collision">
+          <span class="toggle-dot"></span>Merge
+        </button>
+      </div>
+    </section>
+
+    <!-- Presets -->
+    <section class="panel-section">
+      <label class="section-label">Preset</label>
+      <div id="preset-list">
+        <button class="preset-btn active" data-preset="solar-system">Solar System</button>
+        <button class="preset-btn" data-preset="binary-stars">Binary Stars</button>
+        <button class="preset-btn" data-preset="three-body">Three-Body</button>
+        <button class="preset-btn" data-preset="cluster">Cluster</button>
+      </div>
+    </section>
+
+    <!-- Body Library / Picker -->
+    <section class="panel-section" id="library-section">
+      <div class="library-header">
+        <label class="section-label">Body Library</label>
+        <input type="text" id="library-search" placeholder="Search…" autocomplete="off" />
+      </div>
+      <div id="library-groups">
+        <!-- Populated by picker.js -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Velocity drag preview (phase 4) -->
+  <svg id="velocity-preview" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:5;">
+    <line id="vel-line" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <circle id="vel-tip" r="4" fill="rgba(255,255,255,0.7)"/>
+  </svg>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
