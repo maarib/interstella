@@ -103,16 +103,19 @@ initPanel({
 
 initPicker({
   onAdd(catalogEntry) {
-    // Drop the body near the scene centre with a small random scatter.
-    // Phase 4 will replace this with cursor-click placement.
+    // Place the body on a roughly circular orbit around the existing system's
+    // centre of mass so it enters gracefully rather than stopping dead and
+    // yanking everything toward it.
+    const systemMass = sim.bodies.reduce((s, b) => s + b.mass, 0) || 1;
+    const r     = 6 + Math.random() * 6;           // 6–12 AU from origin
+    const angle = Math.random() * Math.PI * 2;
+    const x     = r * Math.cos(angle);
+    const z     = r * Math.sin(angle);
+    const v     = Math.sqrt(systemMass / r);        // circular orbit speed
     const b = new Body({
       catalogEntry,
-      position: new THREE.Vector3(
-        (Math.random() - 0.5) * 6,
-        0,
-        (Math.random() - 0.5) * 6,
-      ),
-      velocity: new THREE.Vector3(0, 0, 0),
+      position: new THREE.Vector3(x, 0, z),
+      velocity: new THREE.Vector3(-v * Math.sin(angle), 0, v * Math.cos(angle)),
     });
     sim.add(b);
     bodies.add(b);

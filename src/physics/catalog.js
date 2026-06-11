@@ -522,96 +522,101 @@ export const CATALOG = [
 
   // ════════════════════════════════════════════════════════════
   //  STELLAR BLACK HOLES
+  //  Visual: dark sphere + orange accretion-disk emissive glow.
+  //  physics mass = real mass (≤ 142 M☉ — safe for the integrator).
   // ════════════════════════════════════════════════════════════
   {
     id: 'cygnus-x1', name: 'Cygnus X-1', type: 'stellar-bh', group: 'Stellar Black Holes',
-    mass: 21.0, radiusOverride: 0.022,
-    color: 0x100814, emissive: 0x3D0A08, emissiveIntensity: 1.5,
+    mass: 21.0, radiusOverride: 0.07,
+    color: 0x000000, emissive: 0xFF7700, emissiveIntensity: 2.5,
     description: 'First confirmed black hole (1972). ~21 M☉. Active X-ray binary with HDE 226868.',
     tags: ['compact', 'historical', 'x-ray-binary'],
   },
   {
     id: 'v404-cygni', name: 'V404 Cygni', type: 'stellar-bh', group: 'Stellar Black Holes',
-    mass: 9.0, radiusOverride: 0.020,
-    color: 0x0F0810, emissive: 0x300808, emissiveIntensity: 1.3,
+    mass: 9.0, radiusOverride: 0.065,
+    color: 0x000000, emissive: 0xFF7700, emissiveIntensity: 2.3,
     description: '~9 M☉ black hole. Dramatic outbursts every ~25 years. Last in 2015.',
     tags: ['compact', 'x-ray-binary', 'transient'],
   },
   {
     id: 'grs-1915', name: 'GRS 1915+105', type: 'stellar-bh', group: 'Stellar Black Holes',
-    mass: 12.4, radiusOverride: 0.021,
-    color: 0x0E080F, emissive: 0x350808, emissiveIntensity: 1.4,
+    mass: 12.4, radiusOverride: 0.066,
+    color: 0x000000, emissive: 0xFF7700, emissiveIntensity: 2.4,
     description: '~12.4 M☉. Microquasar with relativistic jets. First superluminal source in Milky Way.',
     tags: ['compact', 'x-ray-binary', 'microquasar'],
   },
   {
     id: 'gw150914', name: 'GW150914 Remnant', type: 'stellar-bh', group: 'Stellar Black Holes',
-    mass: 62.0, radiusOverride: 0.024,
-    color: 0x0C0810, emissive: 0x2E0808, emissiveIntensity: 1.2,
+    mass: 62.0, radiusOverride: 0.08,
+    color: 0x000000, emissive: 0xFF6600, emissiveIntensity: 2.6,
     description: '~62 M☉. Merger remnant of the first LIGO gravitational wave detection, 2015.',
     tags: ['compact', 'ligo', 'merger-remnant'],
   },
   {
     id: 'gw190521', name: 'GW190521 Remnant', type: 'stellar-bh', group: 'Stellar Black Holes',
-    mass: 142.0, radiusOverride: 0.026,
-    color: 0x0C0810, emissive: 0x2A0808, emissiveIntensity: 1.1,
+    mass: 142.0, radiusOverride: 0.09,
+    color: 0x000000, emissive: 0xFF6600, emissiveIntensity: 2.8,
     description: '~142 M☉. First confirmed IMBH formed by gravitational wave merger. LIGO/Virgo 2019.',
     tags: ['compact', 'ligo', 'imbh-candidate'],
   },
 
   // ════════════════════════════════════════════════════════════
   //  INTERMEDIATE MASS BLACK HOLES
+  //  Physics mass capped in Body constructor (see nbody.js).
   // ════════════════════════════════════════════════════════════
   {
     id: 'hlx1', name: 'ESO 243-49 HLX-1', type: 'imbh', group: 'Intermediate Black Holes',
-    mass: 2000, radiusOverride: 0.028,
-    color: 0x080510, emissive: 0x200806, emissiveIntensity: 1.0,
+    mass: 2000, radiusOverride: 0.10,
+    color: 0x000000, emissive: 0xFF5500, emissiveIntensity: 3.0,
     description: 'Strongest IMBH candidate, ~2000 M☉. Hyperluminous X-ray source in ESO 243-49.',
     tags: ['compact'],
   },
   {
     id: 'omega-cen-bh', name: 'Ω Cen Central BH', type: 'imbh', group: 'Intermediate Black Holes',
-    mass: 8200, radiusOverride: 0.030,
-    color: 0x070510, emissive: 0x1A0806, emissiveIntensity: 0.9,
+    mass: 8200, radiusOverride: 0.11,
+    color: 0x000000, emissive: 0xFF5500, emissiveIntensity: 3.0,
     description: '~8,200 M☉ candidate IMBH in Omega Centauri globular cluster core.',
     tags: ['compact'],
   },
 
   // ════════════════════════════════════════════════════════════
   //  SUPERMASSIVE BLACK HOLES
+  //  Physics mass capped in Body constructor (see nbody.js).
+  //  Fabric wells use vizMass (uncapped) so the well is dramatic.
   // ════════════════════════════════════════════════════════════
   {
     id: 'sgr-a', name: 'Sagittarius A*', type: 'smbh', group: 'Supermassive Black Holes',
-    mass: 4.1e6, radiusOverride: 0.032,
-    color: 0x060208, emissive: 0x220408, emissiveIntensity: 1.8,
+    mass: 4.1e6, radiusOverride: 0.13,
+    color: 0x000000, emissive: 0xFF4400, emissiveIntensity: 3.2,
     description: '4.1 million M☉. The Milky Way\'s central black hole. Imaged by EHT in 2022.',
     tags: ['compact', 'galactic-center', 'imaged'],
   },
   {
     id: 'm87-star', name: 'M87* (Pōwehi)', type: 'smbh', group: 'Supermassive Black Holes',
-    mass: 6.5e9, radiusOverride: 0.035,
-    color: 0x060208, emissive: 0x300608, emissiveIntensity: 2.2,
+    mass: 6.5e9, radiusOverride: 0.15,
+    color: 0x000000, emissive: 0xFF4400, emissiveIntensity: 3.5,
     description: '6.5 billion M☉. First black hole ever imaged, 2019. Relativistic jet 5,000 ly long.',
     tags: ['compact', 'imaged', 'jet'],
   },
   {
     id: 'ngc1277', name: 'NGC 1277', type: 'smbh', group: 'Supermassive Black Holes',
-    mass: 1.7e10, radiusOverride: 0.038,
-    color: 0x050108, emissive: 0x280508, emissiveIntensity: 2.0,
+    mass: 1.7e10, radiusOverride: 0.16,
+    color: 0x000000, emissive: 0xFF4400, emissiveIntensity: 3.5,
     description: '17 billion M☉. Surprisingly massive for its host galaxy. In Perseus cluster.',
     tags: ['compact', 'ultramassive'],
   },
   {
     id: 'holm15a', name: 'Holm 15A*', type: 'smbh', group: 'Supermassive Black Holes',
-    mass: 4e10, radiusOverride: 0.040,
-    color: 0x040108, emissive: 0x200408, emissiveIntensity: 2.0,
+    mass: 4e10, radiusOverride: 0.17,
+    color: 0x000000, emissive: 0xFF4400, emissiveIntensity: 3.8,
     description: '40 billion M☉. Among the most massive directly measured black holes.',
     tags: ['compact', 'ultramassive'],
   },
   {
     id: 'ton618', name: 'TON 618', type: 'smbh', group: 'Supermassive Black Holes',
-    mass: 6.6e10, radiusOverride: 0.042,
-    color: 0x040108, emissive: 0x1A0408, emissiveIntensity: 2.5,
+    mass: 6.6e10, radiusOverride: 0.18,
+    color: 0x000000, emissive: 0xFFAA00, emissiveIntensity: 4.5,
     description: '66 billion M☉. One of the most massive known. Ultramassive quasar, 10.4 Gly away.',
     tags: ['compact', 'ultramassive', 'quasar'],
   },

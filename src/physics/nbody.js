@@ -10,17 +10,24 @@ const EPSILON_SQ        = EPSILON * EPSILON;
 const FIXED_DT          = 0.002;            // substep size (normalised years)
 const MAX_STEPS_PER_FRAME = 30;             // hard cap — prevents spiral of death
 
+// Physics mass cap. Bodies with catalog mass above this still look dramatic
+// (vizMass drives the fabric wells) but won't numerically destabilise or
+// immediately clear-the-canvas when dropped into an existing simulation.
+// 100 M☉ ≈ the heaviest confirmed star — stellar BHs keep real mass below this.
+const PHYSICS_MASS_CAP  = 100;
+
 let _nextUid = 0;
 const _delta = new THREE.Vector3();          // scratch vector — avoids GC in hot loop
 
 // ── Body ────────────────────────────────────────────────────────────────────
 export class Body {
   constructor({ catalogEntry, position, velocity }) {
-    this.uid   = _nextUid++;
-    this.id    = catalogEntry.id;
-    this.name  = catalogEntry.name;
-    this.type  = catalogEntry.type;
-    this.mass  = catalogEntry.mass;
+    this.uid     = _nextUid++;
+    this.id      = catalogEntry.id;
+    this.name    = catalogEntry.name;
+    this.type    = catalogEntry.type;
+    this.vizMass = catalogEntry.mass;                            // true catalog mass (display + fabric)
+    this.mass    = Math.min(catalogEntry.mass, PHYSICS_MASS_CAP); // capped for integrator stability
     this.color             = catalogEntry.color;
     this.emissive          = catalogEntry.emissive ?? 0x000000;
     this.emissiveIntensity = catalogEntry.emissiveIntensity ?? 0;

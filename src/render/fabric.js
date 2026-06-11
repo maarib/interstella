@@ -81,11 +81,17 @@ export class FabricRenderer {
     // Skip body upload while fully hidden and not animating in.
     if (this._amplitude === 0 && !this.enabled) return;
 
-    // Most massive bodies dominate visually — take the top MAX_BODIES.
+    // Sort by visual mass so the most dramatic bodies drive the well depth.
+    // vizMass is the true catalog mass (uncapped); mass is the physics mass.
     const sorted = [...bodies]
-      .sort((a, b) => b.mass - a.mass)
+      .sort((a, b) => (b.vizMass ?? b.mass) - (a.vizMass ?? a.mass))
       .slice(0, MAX_BODIES);
     const count = sorted.length;
+
+    // Auto-scale depth so the dominant body always creates a well of ~1.7 AU.
+    // Calibrated at 1 M☉ → depthScale 6 (the original solar-system tuning).
+    const maxVizMass = count > 0 ? (sorted[0].vizMass ?? sorted[0].mass) : 1;
+    this._mat.uniforms.uDepthScale.value = 6.0 / Math.max(maxVizMass, 1.0);
 
     const positions = this._mat.uniforms.uBodyPositions.value;
     const masses    = this._mat.uniforms.uBodyMasses.value;
@@ -93,7 +99,7 @@ export class FabricRenderer {
     for (let i = 0; i < MAX_BODIES; i++) {
       if (i < count) {
         positions[i].copy(sorted[i].position);
-        masses[i] = sorted[i].mass;
+        masses[i] = sorted[i].vizMass ?? sorted[i].mass;   // true mass for well depth
       } else {
         positions[i].set(0, 0, 0);
         masses[i] = 0;
