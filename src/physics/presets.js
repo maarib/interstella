@@ -35,7 +35,7 @@ export const PRESETS = {
   'solar-system': {
     name: 'Solar System',
     description: 'Sun + 8 planets in stable circular orbits.',
-    cameraPosition: new THREE.Vector3(0, 28, 45),
+    cameraPosition: new THREE.Vector3(0, 14, 22),
     build() {
       const sun = new Body({
         catalogEntry: getById('sun'),

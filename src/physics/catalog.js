@@ -25,11 +25,18 @@ export function formatMassShort(mass) {
 }
 
 // Visual radius in simulation AU units.
-// Cube-root scaling with a floor so tiny bodies are always clickable.
+// Type-based floors + cube-root mass scaling. All values are dramatically
+// inflated compared to physical reality — this is intentional for visibility
+// at solar-system scale. Gas giants get radiusOverride in the catalog for
+// a natural size hierarchy.
 export function computeRadius(entry) {
   if (entry.radiusOverride !== undefined) return entry.radiusOverride;
-  const FLOOR = 0.04;
   const SCALE = 0.42;
+  const FLOOR = entry.type === 'star'         ? 0.25
+              : entry.type === 'planet'        ? 0.08
+              : entry.type === 'dwarf-planet'  ? 0.045
+              : entry.type === 'moon'          ? 0.032
+              : 0.04; // compact objects, etc.
   return Math.max(FLOOR, SCALE * Math.cbrt(entry.mass));
 }
 
@@ -140,28 +147,28 @@ export const CATALOG = [
   },
   {
     id: 'jupiter', name: 'Jupiter', type: 'planet', group: 'Planets',
-    mass: 9.5479e-4,
+    mass: 9.5479e-4, radiusOverride: 0.20,
     color: 0xC88B3A, emissive: 0x000000, emissiveIntensity: 0,
     description: 'Largest planet. 318× Earth mass. Great Red Spot storm.',
     tags: ['solar-system', 'giant'],
   },
   {
     id: 'saturn', name: 'Saturn', type: 'planet', group: 'Planets',
-    mass: 2.8578e-4,
+    mass: 2.8578e-4, radiusOverride: 0.17,
     color: 0xE8D5A3, emissive: 0x000000, emissiveIntensity: 0,
     description: 'Gas giant with iconic ring system. Density < water.',
     tags: ['solar-system', 'giant'],
   },
   {
     id: 'uranus', name: 'Uranus', type: 'planet', group: 'Planets',
-    mass: 4.366e-5,
+    mass: 4.366e-5, radiusOverride: 0.13,
     color: 0x7FCFCF, emissive: 0x000000, emissiveIntensity: 0,
     description: 'Ice giant with 97.8° axial tilt. Rotates nearly on its side.',
     tags: ['solar-system', 'giant'],
   },
   {
     id: 'neptune', name: 'Neptune', type: 'planet', group: 'Planets',
-    mass: 5.151e-5,
+    mass: 5.151e-5, radiusOverride: 0.12,
     color: 0x3F54BA, emissive: 0x000000, emissiveIntensity: 0,
     description: 'Farthest planet. Winds up to 2,100 km/h. 165-year orbit.',
     tags: ['solar-system', 'giant'],
